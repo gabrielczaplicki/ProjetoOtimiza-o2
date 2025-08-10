@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Script de Atendimento - Inspirali Medicina</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(45deg, #0a0015, #1a0033, #2d1b69, #833ab4);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .neon-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 150, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 150, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.1; }
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite alternate;
+        }
+
+        .star:nth-child(1) { width: 2px; height: 2px; top: 20%; left: 20%; animation-delay: 0s; }
+        .star:nth-child(2) { width: 1px; height: 1px; top: 80%; left: 90%; animation-delay: 1s; }
+        .star:nth-child(3) { width: 3px; height: 3px; top: 30%; left: 70%; animation-delay: 2s; }
+        .star:nth-child(4) { width: 1px; height: 1px; top: 60%; left: 30%; animation-delay: 1.5s; }
+        .star:nth-child(5) { width: 2px; height: 2px; top: 10%; left: 80%; animation-delay: 0.5s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        header {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 900;
+            color: #fff;
+            margin: 60px 0 40px 0;
+            text-shadow: 
+                0 0 10px #ff0080,
+                0 0 20px #ff0080,
+                0 0 40px #ff0080,
+                0 0 80px #ff0080;
+            animation: neonFlicker 2s ease-in-out infinite alternate;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #ff0080, #8000ff, #00c8ff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: neonFlicker 2s ease-in-out infinite alternate, 
+                       gradientText 3s ease infinite;
+        }
+
+        @keyframes neonFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                filter: drop-shadow(0 0 10px #ff0080) 
+                        drop-shadow(0 0 20px #ff0080) 
+                        drop-shadow(0 0 40px #ff0080);
+            }
+            20%, 24%, 55% {
+                filter: none;
+            }
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .script-section {
+            background: linear-gradient(135deg, rgba(255, 0, 128, 0.15), rgba(128, 0, 255, 0.15));
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 0, 128, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 0.8s ease-out;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .script-section:nth-child(1) { animation-delay: 0.1s; }
+        .script-section:nth-child(2) { animation-delay: 0.2s; }
+        .script-section:nth-child(3) { animation-delay: 0.3s; }
+        .script-section:nth-child(4) { animation-delay: 0.4s; }
+        .script-section:nth-child(5) { animation-delay: 0.5s; }
+        .script-section:nth-child(6) { animation-delay: 0.6s; }
+        .script-section:nth-child(7) { animation-delay: 0.7s; }
+        .script-section:nth-child(8) { animation-delay: 0.8s; }
+        .script-section:nth-child(9) { animation-delay: 0.9s; }
+        .script-section:nth-child(10) { animation-delay: 1.0s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotateX(20deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .script-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .script-section:hover::before {
+            left: 100%;
+        }
+
+        .script-section:hover {
+            border-color: #ff0080;
+            box-shadow: 
+                0 0 30px rgba(255, 0, 128, 0.4),
+                0 0 60px rgba(255, 0, 128, 0.2),
+                inset 0 0 30px rgba(255, 0, 128, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: #ff0080;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-emoji {
+            font-size: 28px;
+            filter: drop-shadow(0 0 10px #ff0080);
+        }
+
+        .script-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        .script-content strong {
+            color: #00c8ff;
+            text-shadow: 0 0 5px rgba(0, 200, 255, 0.5);
+        }
+
+        .script-content em {
+            color: #8000ff;
+            font-style: normal;
+            background: linear-gradient(45deg, #8000ff, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 200, 255, 0.2), rgba(128, 0, 255, 0.2));
+            border: 1px solid rgba(0, 200, 255, 0.4);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: linear-gradient(45deg, #0a0015, #1a0033);
+            padding: 5px;
+            border-radius: 50%;
+            font-size: 18px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 8px;
+        }
+
+        li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #ff0080;
+            font-size: 12px;
+            top: 2px;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, rgba(255, 0, 128, 0.3), rgba(128, 0, 255, 0.3));
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 0, 128, 0.5);
+            border-radius: 50px;
+            padding: 12px 25px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-button:hover {
+            border-color: #ff0080;
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .value-section {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 140, 0, 0.2));
+            border: 2px solid rgba(255, 215, 0, 0.4);
+        }
+
+        .value-section:hover {
+            border-color: #ffd700;
+            box-shadow: 
+                0 0 30px rgba(255, 215, 0, 0.4),
+                0 0 60px rgba(255, 215, 0, 0.2);
+        }
+
+        .approved-section {
+            background: linear-gradient(135deg, rgba(0, 255, 127, 0.2), rgba(50, 205, 50, 0.2));
+            border: 2px solid rgba(0, 255, 127, 0.4);
+        }
+
+        .approved-section:hover {
+            border-color: #00ff7f;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 127, 0.4),
+                0 0 60px rgba(0, 255, 127, 0.2);
+        }
+
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff0080, #8000ff);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .particle:nth-child(odd) {
+            background: linear-gradient(45deg, #00c8ff, #8000ff);
+            animation-duration: 8s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(0px) translateX(100px) rotate(180deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                font-size: 24px;
+                margin: 40px 0 30px 0;
+                letter-spacing: 2px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .script-section {
+                padding: 20px 15px;
+                margin-bottom: 20px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+            
+            .script-content {
+                font-size: 14px;
+            }
+            
+            .back-button {
+                top: 15px;
+                left: 15px;
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                font-size: 20px;
+                letter-spacing: 1px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+                letter-spacing: 1px;
+            }
+            
+            .script-content {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="neon-grid"></div>
+    
+    <div class="stars">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+
+    <!-- Partículas flutuantes -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 1.5s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 3.5s;"></div>
+
+    <a href="#" class="back-button" onclick="history.back()">
+        ← Voltar
+    </a>
+
+    <header>
+        Script de Atendimento<br>
+        <span style="font-size: 0.6em; opacity: 0.8;">Inspirali Medicina</span>
+    </header>
+
+    <main class="container">
+        <div class="script-section">
+            <div class="section-title">
+                <span class="section-emoji">🎯</span>
+                Saudação Inicial
+            </div>
+            <div class="script-content">
+                <strong>Olá, tudo bem? Meu nome é [SEU NOME] e sou especialista em atendimento da Medicina Inspirali.</strong> Antes da gente começar, você pode me passar seu nome completo e e-mail? 😊 Quero te atender da melhor forma possível!
+                
+                <div class="highlight-box">
+                    <strong>(Se não encontrar o candidato no sistema)</strong><br>
+                    Você chegou a fazer alguma inscrição anteriormente? Só pra eu entender em qual etapa do processo você está e te ajudar melhor.
+                </div>
+            </div>
+        </div>
+
+        <div class="script-section">
+            <div class="section-title">
+                <span class="section-emoji">🔍</span>
+                Coleta de Dados
+            </div>
+            <div class="script-content">
+                <strong>Se o candidato NÃO fez inscrição ainda:</strong><br>
+                Ótimo, vou te ajudar com tudo! Me conta rapidinho:
+                <ul>
+                    <li>Qual campus você tem interesse?</li>
+                    <li>E a forma de ingresso que você prefere?</li>
+                </ul>
+
+                <strong>Se o candidato JÁ fez inscrição (mas não está no sistema):</strong><br>
+                Perfeito! Só confirma comigo:
+                <ul>
+                    <li>Qual campus você escolheu?</li>
+                    <li>Qual foi a forma de ingresso?</li>
+                </ul>
+
+                <strong>Se JÁ está no sistema:</strong><br>
+                Legal! Aqui estou vendo que você está inscrito no processo seletivo para Medicina no campus <strong>[XXX]</strong>, certo?
+            </div>
+        </div>
+
+        <div class="script-section">
+            <div class="section-title">
+                <span class="section-emoji">💡</span>
+                Introdução Antes dos Valores
+            </div>
+            <div class="script-content">
+                Você sabia que o nosso curso é reconhecido por usar <em>Metodologias Ativas de Ensino</em>? Já ouviu falar sobre isso?
+                
+                <div class="highlight-box">
+                    <strong>(Se o candidato não souber)</strong><br>
+                    É uma metodologia incrível, que estimula você a pensar como médico desde o primeiro semestre. Na prática, você vai resolver casos reais e simular situações clínicas, desenvolvendo raciocínio e autonomia.
+                </div>
+            </div>
+        </div>
+
+        <div class="script-section value-section">
+            <div class="section-title">
+                <span class="section-emoji">💰</span>
+                Valores
+            </div>
+            <div class="script-content">
+                <strong>Campus:</strong> [NOME] <strong>Forma de Ingresso:</strong> [NOME]<br>
+                💸 <strong>Valor bruto:</strong> R$ [VALOR]<br>
+                ✅ <strong>Valor com bolsa pontualidade:</strong> R$ [VALOR]
+                
+                <div class="highlight-box">
+                    Investir na sua formação médica aqui é investir em um dos maiores ecossistemas de medicina do Brasil: o <em>Inspirali</em>! Você vai se preparar com uma estrutura moderna, professores experientes e uma rede de saúde completa.
+                </div>
+            </div>
+        </div>
+
+        <div class="script-section">
+            <div class="section-title">
+                <span class="section-emoji">📲</span>
+                Prova Social
+            </div>
+            <div class="script-content">
+                Olha só o que nossos alunos dizem:<br>
+                📹 <strong>[Link do vídeo Instagram – depoimento Inspirali]</strong>
+            </div>
+        </div>
+
+        <div class="script-section">
+            <div class="section-title">
+                <span class="section-emoji">❓</span>
+                Dúvidas
+            </div>
+            <div class="script-content">
+                Ficou com alguma dúvida até aqui? Posso esclarecer tudo pra você antes da gente prosseguir. 🙂
+            </div>
+        </div>
+
+        <div class="script-section">
+            <div class="section-title">
+                <span class="section-emoji">✍️</span>
+                Inscrição - Processo Seletivo
+            </div>
+            <div class="script-content">
+                Agora, pra garantir sua participação no processo, só preciso de alguns dados, tudo bem?<br>
+                📅 <strong>Importante:</strong> inscrições até <strong>[DATA]</strong>, com taxa promocional de R$ <strong>[VALOR]</strong> até <strong>[DATA]</strong>!
+                
+                <div class="highlight-box">
+                    <strong>Dados necessários:</strong>
+                    <ul>
+                        <li>Nome completo</li>
+                        <li>CPF</li>
+                        <li>E-mail</li>
+                        <li>Nome dos pais</li>
+                        <li>Escola onde concluiu o Ensino Médio</li>
+                        <li>CEP</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="script-section">
+            <div class="section-title">
+                <span class="section-emoji">🌟</span>
+                Etapa Inspira Day
+            </div>
+            <div class="script-content">
+                Ah, e uma novidade! Você também poderá participar do <strong>Inspira Day</strong>, uma etapa complementar do processo (não eliminatória), que pode turbinar sua pontuação final. Nela, avaliamos habilidades como empatia, ética, trabalho em equipe e muito mais. Um jeito moderno e humano de conhecer seu potencial. 😉
+            </div>
+        </div>
+
+        <div class="script-section">
+            <div class="section-title">
+                <span class="section-emoji">💹</span>
+                Reajuste
+            </div>
+            <div class="script-content">
+                Sobre valores: a gente realiza apenas um reajuste anual, baseado no índice IPCA – sempre em janeiro. Previsibilidade e transparência são pilares pra gente.
+            </div>
+        </div>
+
+        <div class="script-section">
+            <div class="section-title">
+                <span class="section-emoji">👋</span>
+                Despedida
+            </div>
+            <div class="script-content">
+                Posso te ajudar com mais alguma coisa agora? Se não, já deixo aqui meu agradecimento e reforço: estamos à disposição pra te acompanhar em cada passo dessa jornada médica. 🚀
+            </div>
+        </div>
+
+        <div class="script-section approved-section">
+            <div class="section-title">
+                <span class="section-emoji">🎉</span>
+                Candidato Aprovado
+            </div>
+            <div class="script-content">
+                Uau! Parabéns pela sua aprovação em Medicina no campus <strong>[XXX]</strong>! 🎓 Vamos agora para as orientações da matrícula? Estou aqui pra facilitar tudo!
+                
+                <div class="highlight-box">
+                    <em>(A partir daqui, siga as orientações do e-book)</em>
+                </div>
+
+                <strong>📄 DOCUMENTOS NECESSÁRIOS</strong><br>
+                Já separe os documentos exigidos para sua forma de ingresso e campus escolhido (confirme sempre no edital mais recente).
+
+                <br><br><strong>💳 FORMAS DE PAGAMENTO</strong><br>
+                Você já sabe se vai se matricular com <strong>fiador</strong> ou via <strong>antecipação</strong>? Se quiser, te explico as diferenças rapidinho:
+
+                <div class="highlight-box">
+                    <strong>FIADOR</strong>
+                    <ul>
+                        <li>Mensalidades com vencimento em [DIA], pagas mês a mês</li>
+                        <li>É necessário apresentar os documentos do responsável financeiro</li>
+                    </ul>
+
+                    <strong>ANTECIPAÇÃO</strong>
+                    <ul>
+                        <li>Pagamento da 1ª mensalidade + matrícula no ato</li>
+                        <li>Restante do semestre em um único boleto</li>
+                        <li>💰 Desconto de 5% nessa modalidade</li>
+                    </ul>
+                </div>
+
+                <strong>💬 ENCERRAMENTO FINAL</strong><br>
+                Parabéns mais uma vez! Estamos muito felizes por ter você conosco nessa nova etapa! 💙 Se surgir qualquer dúvida, é só chamar. Até breve, futuro doutor(a)! 👨‍⚕️👩‍⚕️
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Efeito de movimento do mouse nas seções
+        document.querySelectorAll('.script-section').forEach(section => {
+            section.addEventListener('mousemove', (e) => {
+                const rect = section.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                section.style.transform = `translateY(-5px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            section.addEventListener('mouseleave', () => {
+                section.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
+            });
+        });
+
+        // Criar mais partículas dinamicamente
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 6 + 's';
+            particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 12000);
+        }
+
+        // Criar partículas periodicamente
+        setInterval(createParticle, 3000);
+
+        // Efeito de ondas no clique
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            ripple.style.width = '10px';
+            ripple.style.height = '10px';
+            ripple.style.background = 'radial-gradient(circle, rgba(255, 0, 128, 0.6), transparent)';
+            ripple.style.borderRadius = '50%';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.zIndex = '1000';
+            ripple.style.animation = 'ripple 1s ease-out';
+            
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 1000);
+        });
+
+        // Keyframes para o efeito ripple
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    width: 200px;
+                    height: 200px;
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Smooth scroll para seções
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

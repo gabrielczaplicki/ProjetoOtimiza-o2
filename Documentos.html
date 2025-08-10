@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Documentos - Central de Arquivos</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Orbitron', monospace;
+      background: linear-gradient(45deg, #0a0015, #1a0033, #2d1b69, #833ab4);
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .circuit-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(0, 200, 255, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.1) 1px, transparent 1px),
+        radial-gradient(circle at 40% 80%, rgba(128, 0, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(0, 255, 200, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 150, 0.05) 1px, transparent 1px);
+      background-size: 100px 100px, 150px 150px, 80px 80px, 30px 30px, 30px 30px;
+      z-index: -1;
+      animation: circuitPulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes circuitPulse {
+      0% { opacity: 0.2; transform: translateX(0px); }
+      100% { opacity: 0.4; transform: translateX(10px); }
+    }
+
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: linear-gradient(45deg, #ff0080, #8000ff);
+      border: 2px solid #ff0080;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 
+        0 0 20px rgba(255, 0, 128, 0.5),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+    }
+
+    .back-button:hover {
+      background: linear-gradient(45deg, #ff0080, #ff4da6);
+      box-shadow: 
+        0 0 30px #ff0080,
+        0 0 60px rgba(255, 0, 128, 0.3),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 56px;
+      font-weight: 900;
+      color: #fff;
+      margin: 80px 0 20px 0;
+      text-shadow: 
+        0 0 10px #00c8ff,
+        0 0 20px #00c8ff,
+        0 0 40px #00c8ff,
+        0 0 80px #00c8ff;
+      animation: dataFlicker 3s ease-in-out infinite alternate;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      position: relative;
+    }
+
+    .page-title::after {
+      content: 'CENTRAL DE ARQUIVOS';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      font-weight: 400;
+      color: #00c8ff;
+      letter-spacing: 8px;
+      opacity: 0.7;
+    }
+
+    @keyframes dataFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: 
+          0 0 10px #00c8ff,
+          0 0 20px #00c8ff,
+          0 0 40px #00c8ff,
+          0 0 80px #00c8ff;
+      }
+      20%, 24%, 55% {
+        text-shadow: 
+          0 0 5px #00c8ff,
+          0 0 10px #00c8ff;
+      }
+    }
+
+    .main-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px;
+      padding: 60px 20px;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .document-category {
+      background: linear-gradient(135deg, rgba(0, 200, 255, 0.1), rgba(128, 0, 255, 0.1));
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(0, 200, 255, 0.3);
+      border-radius: 20px;
+      padding: 25px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      animation: slideIn 0.8s ease-out;
+    }
+
+    .document-category::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, #00c8ff, #ff0080, #8000ff, #00c8ff);
+      background-size: 300% 300%;
+      border-radius: 20px;
+      z-index: -1;
+      animation: borderGlow 4s ease infinite;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .document-category:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .document-category:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 
+        0 20px 40px rgba(0, 200, 255, 0.3),
+        0 0 60px rgba(0, 200, 255, 0.2);
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(0, 200, 255, 0.3);
+    }
+
+    .category-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(45deg, #00c8ff, #8000ff);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 20px rgba(0, 200, 255, 0.5);
+    }
+
+    .category-title {
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #00c8ff;
+      text-shadow: 0 0 10px rgba(0, 200, 255, 0.8);
+    }
+
+    .document-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .document-item {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(0, 200, 255, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 15px 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: #fff;
+      display: block;
+    }
+
+    .document-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #ff0080, #00c8ff);
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .document-item:hover::before {
+      transform: scaleY(1);
+    }
+
+    .document-item:hover {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(0, 200, 255, 0.1));
+      border-color: rgba(0, 200, 255, 0.5);
+      transform: translateX(10px);
+      box-shadow: 0 5px 15px rgba(0, 200, 255, 0.3);
+    }
+
+    .document-name {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 5px;
+      color: #fff;
+    }
+
+    .document-description {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.4;
+    }
+
+    .document-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 10px;
+      color: rgba(0, 200, 255, 0.8);
+    }
+
+    .access-badge {
+      background: linear-gradient(45deg, #ff0080, #8000ff);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .floating-elements {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .floating-doc {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(45deg, rgba(0, 200, 255, 0.3), rgba(255, 0, 128, 0.3));
+      border-radius: 4px;
+      animation: floatUp 15s linear infinite;
+    }
+
+    .floating-doc:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .floating-doc:nth-child(2) { left: 30%; animation-delay: 5s; }
+    .floating-doc:nth-child(3) { left: 50%; animation-delay: 10s; }
+    .floating-doc:nth-child(4) { left: 70%; animation-delay: 3s; }
+    .floating-doc:nth-child(5) { left: 90%; animation-delay: 8s; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Animações de entrada */
+    .document-category:nth-child(1) { animation-delay: 0.1s; opacity: 0; animation-fill-mode: forwards; }
+    .document-category:nth-child(2) { animation-delay: 0.3s; opacity: 0; animation-fill-mode: forwards; }
+    .document-category:nth-child(3) { animation-delay: 0.5s; opacity: 0; animation-fill-mode: forwards; }
+    .document-category:nth-child(4) { animation-delay: 0.7s; opacity: 0; animation-fill-mode: forwards; }
+    .document-category:nth-child(5) { animation-delay: 0.9s; opacity: 0; animation-fill-mode: forwards; }
+    .document-category:nth-child(6) { animation-delay: 1.1s; opacity: 0; animation-fill-mode: forwards; }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(50px) rotateX(15deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 36px;
+        margin: 60px 0 15px 0;
+      }
+      
+      .main-container {
+        grid-template-columns: 1fr;
+        padding: 40px 15px;
+        gap: 20px;
+      }
+      
+      .back-button {
+        top: 15px;
+        left: 15px;
+        padding: 10px 16px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="circuit-bg"></div>
+  
+  <div class="floating-elements">
+    <div class="floating-doc"></div>
+    <div class="floating-doc"></div>
+    <div class="floating-doc"></div>
+    <div class="floating-doc"></div>
+    <div class="floating-doc"></div>
+  </div>
+  
+  <button class="back-button" onclick="goBack()">
+    ← Voltar
+  </button>
+
+  <main>
+    <h2 class="page-title">Documentos</h2>
+    <div class="main-container">
+      
+      <div class="document-category">
+        <div class="category-header">
+          <div class="category-icon">📋</div>
+          <div class="category-title">Regulamentações</div>
+        </div>
+        <div class="document-list">
+          <a href="#LINK_AQUI_1" class="document-item">
+            <div class="document-name">Manual de Políticas Internas</div>
+            <div class="document-description">Diretrizes e procedimentos operacionais padrão da empresa</div>
+            <div class="document-meta">
+              <span>Atualizado: 15/05/2025</span>
+              <span class="access-badge">Público</span>
+            </div>
+          </a>
+          <a href="#LINK_AQUI_2" class="document-item">
+            <div class="document-name">Código de Conduta</div>
+            <div class="document-description">Normas éticas e comportamentais para colaboradores</div>
+            <div class="document-meta">
+              <span>Atualizado: 10/05/2025</span>
+              <span class="access-badge">Interno</span>
+            </div>
+          </a>
+          <a href="#LINK_AQUI_3" class="document-item">
+            <div class="document-name">Regulamento de Atendimento</div>
+            <div class="document-description">Protocolos e padrões de qualidade no atendimento</div>
+            <div class="document-meta">
+              <span>Atualizado: 20/05/2025</span>
+              <span class="access-badge">Público</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="document-category">
+        <div class="category-header">
+          <div class="category-icon">🎓</div>
+          <div class="category-title">Educacional</div>
+        </div>
+        <div class="document-list">
+          <a href="https://docs.google.com/document/d/1xNHLkqxeCGp8u4Bcm5kORGTKiCTCmbg6viqFw1XNc_k/edit?tab=t.0#heading=h.d17plqmahbm" class="document-item">
+            <div class="document-name">Guia de Cursos 2025</div>
+            <div class="document-description">Catálogo completo de cursos oferecidos e suas especificações</div>
+            <div class="document-meta">
+              <span>Atualizado: 01/05/2025</span>
+              <span class="access-badge">Público</span>
+            </div>
+          </a>
+          <a href="#LINK_AQUI_5" class="document-item">
+            <div class="document-name">Manual do Estudante</div>
+            <div class="document-description">Orientações para novos alunos e procedimentos acadêmicos</div>
+            <div class="document-meta">
+              <span>Atualizado: 12/05/2025</span>
+              <span class="access-badge">Público</span>
+            </div>
+          </a>
+          <a href="#LINK_AQUI_6" class="document-item">
+            <div class="document-name">Calendário Acadêmico</div>
+            <div class="document-description">Datas importantes, períodos letivos e cronograma de atividades</div>
+            <div class="document-meta">
+              <span>Atualizado: 05/05/2025</span>
+              <span class="access-badge">Público</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="document-category">
+        <div class="category-header">
+          <div class="category-icon">💰</div>
+          <div class="category-title">Financeiro</div>
+        </div>
+        <div class="document-list">
+          <a href="#LINK_AQUI_7" class="document-item">
+            <div class="document-name">Tabela de Preços</div>
+            <div class="document-description">Valores atualizados de mensalidades e taxas</div>
+            <div class="document-meta">
+              <span>Atualizado: 18/05/2025</span>
+              <span class="access-badge">Público</span>
+            </div>
+          </a>
+          <a href="#LINK_AQUI_8" class="document-item">
+            <div class="document-name">Opções de Financiamento</div>
+            <div class="document-description">FIES, ProUni e outras modalidades de financiamento disponíveis</div>
+            <div class="document-meta">
+              <span>Atualizado: 22/05/2025</span>
+              <span class="access-badge">Público</span>
+            </div>
+          </a>
+          <a href="#LINK_AQUI_9" class="document-item">
+            <div class="document-name">Políticas de Bolsas</div>
+            <div class="document-description">Critérios e processos para concessão de bolsas de estudo</div>
+            <div class="document-meta">
+              <span>Atualizado: 14/05/2025</span>
+              <span class="access-badge">Interno</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="document-category">
+        <div class="category-header">
+          <div class="category-icon">⚖️</div>
+          <div class="category-title">Jurídico</div>
+        </div>
+        <div class="document-list">
+          <a href="#LINK_AQUI_10" class="document-item">
+            <div class="document-name">Termos de Serviço</div>
+            <div class="document-description">Condições gerais de uso dos serviços da instituição</div>
+            <div class="document-meta">
+              <span>Atualizado: 08/05/2025</span>
+              <span class="access-badge">Público</span>
+            </div>
+          </a>
+          <a href="#LINK_AQUI_11" class="document-item">
+            <div class="document-name">Política de Privacidade</div>
+            <div class="document-description">Como coletamos, usamos e protegemos dados pessoais</div>
+            <div class="document-meta">
+              <span>Atualizado: 25/04/2025</span>
+              <span class="access-badge">Público</span>
+            </div>
+          </a>
+          <a href="#LINK_AQUI_12" class="document-item">
+            <div class="document-name">Contratos Padrão</div>
+            <div class="document-description">Modelos de contratos de prestação de serviços educacionais</div>
+            <div class="document-meta">
+              <span>Atualizado: 30/04/2025</span>
+              <span class="access-badge">Restrito</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="document-category">
+        <div class="category-header">
+          <div class="category-icon">📞</div>
+          <div class="category-title">Atendimento</div>
+        </div>
+        <div class="document-list">
+          <a href="#LINK_AQUI_13" class="document-item">
+            <div class="document-name">Scripts de Atendimento</div>
+            <div class="document-description">Modelos padronizados para diferentes situações de atendimento</div>
+            <div class="document-meta">
+              <span>Atualizado: 23/05/2025</span>
+              <span class="access-badge">Interno</span>
+            </div>
+          </a>
+          <a href="#LINK_AQUI_14" class="document-item">
+            <div class="document-name">FAQ - Perguntas Frequentes</div>
+            <div class="document-description">Respostas para as dúvidas mais comuns dos estudantes</div>
+            <div class="document-meta">
+              <span>Atualizado: 21/05/2025</span>
+              <span class="access-badge">Público</span>
+            </div>
+          </a>
+          <a href="#LINK_AQUI_15" class="document-item">
+            <div class="document-name">Escalation Guidelines</div>
+            <div class="document-description">Procedimentos para escalonamento de casos complexos</div>
+            <div class="document-meta">
+              <span>Atualizado: 19/05/2025</span>
+              <span class="access-badge">Interno</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="document-category">
+        <div class="category-header">
+          <div class="category-icon">🔧</div>
+          <div class="category-title">Recursos</div>
+        </div>
+        <div class="document-list">
+          <a href="#LINK_AQUI_16" class="document-item">
+            <div class="document-name">Manual Técnico</div>
+            <div class="document-description">Instruções técnicas para uso de sistemas e plataformas</div>
+            <div class="document-meta">
+              <span>Atualizado: 17/05/2025</span>
+              <span class="access-badge">Interno</span>
+            </div>
+          </a>
+          <a href="#LINK_AQUI_17" class="document-item">
+            <div class="document-name">Templates e Formulários</div>
+            <div class="document-description">Modelos padronizados para documentos e formulários</div>
+            <div class="document-meta">
+              <span>Atualizado: 16/05/2025</span>
+              <span class="access-badge">Público</span>
+            </div>
+          </a>
+          <a href="#LINK_AQUI_18" class="document-item">
+            <div class="document-name">Biblioteca de Recursos</div>
+            <div class="document-description">Material de apoio, apresentações e recursos educacionais</div>
+            <div class="document-meta">
+              <span>Atualizado: 24/05/2025</span>
+              <span class="access-badge">Público</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function goBack() {
+      window.location.href = 'asdawdas.html';
+    }
+
+    // Efeito de hover 3D nos cards
+    document.querySelectorAll('.document-category').forEach(category => {
+      category.addEventListener('mousemove', (e) => {
+        const rect = category.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = (y - centerY) / 20;
+        const rotateY = (centerX - x) / 20;
+        
+        category.style.transform = `translateY(-10px) scale(1.02) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+      
+      category.addEventListener('mouseleave', () => {
+        category.style.transform = 'translateY(0) scale(1) rotateX(0) rotateY(0)';
+      });
+    });
+
+    // Animação de digitação no título
+    const title = document.querySelector('.page-title');
+    const originalText = title.textContent;
+    title.textContent = '';
+    
+    let i = 0;
+    const typeWriter = () => {
+      if (i < originalText.length) {
+        title.textContent += originalText.charAt(i);
+        i++;
+        setTimeout(typeWriter, 100);
+      }
+    };
+    
+    setTimeout(typeWriter, 500);
+
+    // Efeito de glitch ocasional
+    setInterval(() => {
+      if (Math.random() < 0.1) {
+        document.body.style.filter = 'hue-rotate(10deg) saturate(1.2)';
+        setTimeout(() => {
+          document.body.style.filter = 'none';
+        }, 200);
+      }
+    }, 5000);
+
+    // Contador de documentos
+    const totalDocs = document.querySelectorAll('.document-item').length;
+    console.log(`📁 Sistema carregado: ${totalDocs} documentos disponíveis`);
+  </script>
+</body>
+</html>

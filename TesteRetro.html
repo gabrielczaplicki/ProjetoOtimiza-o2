@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scripts - Técnicas</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    /*DE NOVO NÃO!!!!!!!!!!!!!!!TIRA EU DAQUI!!!!!!!!*/
+    body {
+      font-family: 'Orbitron', monospace;
+      background: linear-gradient(45deg, #0a0015, #1a0033, #2d1b69, #833ab4);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .neon-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(255, 0, 150, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 150, 0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -1;
+      animation: pulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.1; }
+    }
+    
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: linear-gradient(45deg, #ff0080, #8000ff);
+      border: 2px solid #ff0080;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 
+        0 0 20px rgba(255, 0, 128, 0.5),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+    }
+
+    .back-button:hover {
+      background: linear-gradient(45deg, #ff0080, #ff4da6);
+      box-shadow: 
+        0 0 30px #ff0080,
+        0 0 60px rgba(255, 0, 128, 0.3),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 48px;
+      font-weight: 900;
+      color: #fff;
+      margin: 80px 0 40px 0;
+      text-shadow: 
+        0 0 10px #ff0080,
+        0 0 20px #ff0080,
+        0 0 40px #ff0080;
+      animation: neonFlicker 2s ease-in-out infinite alternate;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    @keyframes neonFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: 
+          0 0 10px #ff0080,
+          0 0 20px #ff0080,
+          0 0 40px #ff0080;
+      }
+      20%, 24%, 55% {
+        text-shadow: none;
+      }
+    }
+
+    .main-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      align-items: stretch;
+    }
+
+    .category {
+      background: linear-gradient(135deg, rgba(255, 0, 128, 0.2), rgba(128, 0, 255, 0.2));
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 0, 128, 0.3);
+      border-radius: 15px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .category:hover::before {
+      left: 100%;
+    }
+
+    .category:hover {
+      border-color: #ff0080;
+      box-shadow: 
+        0 0 30px rgba(255, 0, 128, 0.6),
+        inset 0 0 30px rgba(255, 0, 128, 0.1);
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    .category-title {
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 0, 128, 0.8);
+    }
+
+    .sub-subcategories {
+      margin-top: 15px;
+      padding-left: 20px;
+    }
+
+    .subcategory {
+      background: linear-gradient(135deg, rgba(0, 200, 255, 0.2), rgba(128, 0, 255, 0.2));
+      border: 1px solid rgba(0, 200, 255, 0.3);
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px 0;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .subcategory:hover {
+      border-color: #00c8ff;
+      box-shadow: 0 0 20px rgba(0, 200, 255, 0.5);
+      transform: translateX(10px);
+    }
+
+    .subcategory-title {
+      font-weight: 700;
+      color: #00c8ff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .sub-boxes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+      padding-left: 20px;
+    }
+
+    .sub-box {
+      background: linear-gradient(135deg, rgba(255, 100, 255, 0.3), rgba(100, 255, 255, 0.3));
+      border: 1px solid rgba(255, 100, 255, 0.4);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 1px;
+      width: fit-content;
+      position: relative;
+    }
+
+    .sub-box:hover {
+      background: linear-gradient(135deg, rgba(255, 100, 255, 0.6), rgba(100, 255, 255, 0.6));
+      box-shadow: 0 0 15px rgba(255, 100, 255, 0.7);
+      transform: scale(1.05);
+      border-color: #ff64ff;
+    }
+
+    .example {
+      margin: 10px 0 0 20px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+      max-width: 700px;
+      backdrop-filter: blur(5px);
+      box-shadow: inset 0 0 10px rgba(255, 0, 128, 0.1);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .copy-btn {
+      margin-top: 10px;
+      padding: 8px 16px;
+      background: linear-gradient(45deg, #ff0080, #8000ff);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255, 0, 128, 0.5);
+    }
+
+    .copy-btn:hover {
+      background: linear-gradient(45deg, #ff4da6, #b347d9);
+      box-shadow: 0 0 20px rgba(255, 0, 128, 0.8);
+      transform: translateY(-2px);
+    }
+
+    /* Animações adicionais */
+    .category {
+      animation: slideIn 0.6s ease-out;
+    }
+
+    .category:nth-child(1) { animation-delay: 0.1s; }
+    .category:nth-child(2) { animation-delay: 0.2s; }
+    .category:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive CASCA DE BALA*/
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 32px;
+        margin: 60px 0 30px 0;
+      }
+      
+      .main-container {
+        padding: 15px;
+      }
+      
+      .back-button {
+        top: 15px;
+        left: 15px;
+        padding: 10px 16px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="neon-grid"></div>
+  
+  <button class="back-button" onclick="goBack()">
+    ← Voltar
+  </button>
+
+  <main>
+    <h2 class="page-title">Técnicas</h2>
+    <div class="main-container">
+      
+      <div class="category">
+        <div class="category-title">Argumentação</div>
+        <div class="sub-boxes hidden">
+          <div class="sub-box">FINANCEIRO</div>
+          <div class="example">Ex: "Está em busca de bolsa, desconto, financiamento?"<br>Ex: "Já pesquisou sobre o FIES ou ProUni?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+          <div class="sub-box">LOCALIZAÇÃO/DISTÂNCIA</div>
+          <div class="example">Ex: "Qual a sua principal dificuldade com a distância?"<br>Ex: "Estuda ou trabalha longe da unidade?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+          <div class="sub-box">PRÓXIMO SEMESTRE</div>
+          <div class="example">Ex: "Está esperando por algo específico?"<br>Ex: "Prefere deixar para o meio do ano por algum motivo?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+          <div class="sub-box">DEIXA PARA DEPOIS</div>
+          <div class="example">Ex: "Já tentou se matricular antes?"<br>Ex: "O que te fez adiar sua decisão?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+          <div class="sub-box">INDECISÃO</div>
+          <div class="example">Ex: "Tem dúvida entre quais cursos?"<br>Ex: "O que te atrai em cada um deles?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+        </div>
+      </div>
+
+      <div class="category">
+        <div class="category-title">Sondagem</div>
+        <div class="sub-subcategories hidden">
+          <div class="subcategory">
+            <div class="subcategory-title">Recusa</div>
+            <div class="sub-boxes hidden">
+              <div class="sub-box">RECUSA - FINANCEIRA</div>
+              <div class="example">Ex: "Está difícil encaixar a mensalidade no orçamento?"<br>Ex: "Já viu as opções de bolsa/financiamento?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+              <div class="sub-box">RECUSA - DESEJA FINANCIAMENTO</div>
+              <div class="example">Ex: "Está buscando FIES, ProUni ou financiamento próprio?"<br>Ex: "Já fez a simulação?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+              <div class="sub-box">RECUSA - LOCALIZAÇÃO/DISTÂNCIA</div>
+              <div class="example">Ex: "Está longe da unidade?"<br>Ex: "Está considerando um curso EAD por isso?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+              <div class="sub-box">RECUSA - PRÓXIMO SEMESTRE</div>
+              <div class="example">Ex: "Por que deixar para depois?"<br>Ex: "Mudaria algo esperar até o semestre seguinte?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+              <div class="sub-box">RECUSA - DEIXAR PARA DEPOIS</div>
+              <div class="example">Ex: "Já tentou antes?"<br>Ex: "Está esperando alguma condição melhorar?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+              <div class="sub-box">RECUSA - INDECISÃO</div>
+              <div class="example">Ex: "Está entre quais opções?"<br>Ex: "Já conversou com alguém da área?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+              <div class="sub-box">RECUSA - NÃO TEM DOCUMENTAÇÃO</div>
+              <div class="example">Ex: "Qual documentação está faltando?"<br>Ex: "Precisa de ajuda para regularizar?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+            </div>
+          </div>
+
+          <div class="subcategory">
+            <div class="subcategory-title">Perfil</div>
+            <div class="sub-boxes hidden">
+              <div class="sub-box">Perfil 1: Motivação e Sonho</div>
+              <div class="example">Ex: "O que te atraiu para a área da medicina?"<br>Ex: "Qual seu maior sonho ao se tornar médico(a)?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+              <div class="sub-box">Perfil 2: Histórico e Experiência</div>
+              <div class="example">Ex: "Já tentou entrar em medicina antes?"<br>Ex: "O que te fez buscar online agora?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+              <div class="sub-box">Perfil 3: Barreiras e Desafios Atuais</div>
+              <div class="example">Ex: "Quais são seus principais desafios para estudar?"<br>Ex: "Tempo, distância, financeiro?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+              <div class="sub-box">Perfil 4: Expectativas sobre o Curso Online</div>
+              <div class="example">Ex: "O que você espera de um curso de medicina online?"<br>Ex: "Tem dúvidas sobre qualidade ou reconhecimento?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+              <div class="sub-box">Perfil 5: Disponibilidade e Comprometimento</div>
+              <div class="example">Ex: "Quanto tempo consegue estudar por semana?"<br>Ex: "Tem disciplina para estudar de forma autônoma?"<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="category">
+        <div class="category-title">Coleta de Dados</div>
+        <div class="sub-boxes hidden">
+          <div class="sub-box">Exemplo 1</div>
+          <div class="example">Colocar<br>Colocar<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+          <div class="sub-box">Exemplo 2</div>
+          <div class="example">Colocar<br>Colocar<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+          <div class="sub-box">Exemplo 3</div>
+          <div class="example">Colocar<br>Colocar<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+          <div class="sub-box">Exemplo 4</div>
+          <div class="example">Colocar<br>Colocar<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+          <div class="sub-box">Exemplo 5</div>
+          <div class="example">Colocar<br>Colocar<br><button class="copy-btn" onclick="copyText(this)">Copiar</button></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function goBack() {
+      window.location.href = 'asdawdas.html';
+    }
+
+    const categories = document.querySelectorAll(".category-title");
+    categories.forEach(cat => {
+      cat.addEventListener("click", () => {
+        const sub = cat.nextElementSibling;
+        if (sub) sub.classList.toggle("hidden");
+      });
+    });
+
+    const subcategories = document.querySelectorAll(".subcategory-title");
+    subcategories.forEach(sub => {
+      sub.addEventListener("click", () => {
+        const subBox = sub.nextElementSibling;
+        if (subBox) subBox.classList.toggle("hidden");
+      });
+    });
+
+    const subBoxes = document.querySelectorAll(".sub-box");
+    subBoxes.forEach(box => {
+      box.addEventListener("click", () => {
+        const next = box.nextElementSibling;
+        if (next && next.classList.contains("example")) {
+          next.style.display = next.style.display === "block" ? "none" : "block";
+        }
+      });
+    });
+
+    function copyText(btn) {
+      const text = btn.parentElement.innerText.replace("Copiar", "").replace("Copiado!", "").trim();
+      navigator.clipboard.writeText(text).then(() => {
+        btn.innerText = "Copiado!";
+        setTimeout(() => {
+          btn.innerText = "Copiar";
+        }, 2000);
+      }).catch(() => {
+        // Fallback para navegadores mais antigos(BOSTAS)
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        btn.innerText = "Copiado!";
+        setTimeout(() => {
+          btn.innerText = "Copiar";
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

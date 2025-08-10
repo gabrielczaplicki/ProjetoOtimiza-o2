@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Principal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(45deg, #0a0015, #1a0033, #2d1b69, #833ab4);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .neon-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 150, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 150, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.1; }
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite alternate;
+        }
+
+        .star:nth-child(1) { width: 2px; height: 2px; top: 20%; left: 20%; animation-delay: 0s; }
+        .star:nth-child(2) { width: 1px; height: 1px; top: 80%; left: 90%; animation-delay: 1s; }
+        .star:nth-child(3) { width: 3px; height: 3px; top: 30%; left: 70%; animation-delay: 2s; }
+        .star:nth-child(4) { width: 1px; height: 1px; top: 60%; left: 30%; animation-delay: 1.5s; }
+        .star:nth-child(5) { width: 2px; height: 2px; top: 10%; left: 80%; animation-delay: 0.5s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        header {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 900;
+            color: #fff;
+            margin: 60px 0 40px 0;
+            text-shadow: 
+                0 0 10px #ff0080,
+                0 0 20px #ff0080,
+                0 0 40px #ff0080,
+                0 0 80px #ff0080;
+            animation: neonFlicker 2s ease-in-out infinite alternate;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            background: linear-gradient(45deg, #ff0080, #8000ff, #00c8ff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: neonFlicker 2s ease-in-out infinite alternate, 
+                       gradientText 3s ease infinite;
+        }
+
+        @keyframes neonFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                filter: drop-shadow(0 0 10px #ff0080) 
+                        drop-shadow(0 0 20px #ff0080) 
+                        drop-shadow(0 0 40px #ff0080);
+            }
+            20%, 24%, 55% {
+                filter: none;
+            }
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .box {
+            background: linear-gradient(135deg, rgba(255, 0, 128, 0.15), rgba(128, 0, 255, 0.15));
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 0, 128, 0.3);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .box:hover::before {
+            left: 100%;
+        }
+
+        .box::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 0, 128, 0.3), transparent);
+            transition: all 0.4s ease;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+        }
+
+        .box:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .box:hover {
+            border-color: #ff0080;
+            box-shadow: 
+                0 0 30px rgba(255, 0, 128, 0.8),
+                0 0 60px rgba(255, 0, 128, 0.4),
+                inset 0 0 30px rgba(255, 0, 128, 0.1);
+            transform: translateY(-10px) scale(1.05);
+            background: linear-gradient(135deg, rgba(255, 0, 128, 0.3), rgba(128, 0, 255, 0.3));
+        }
+
+        .box:nth-child(odd):hover {
+            border-color: #00c8ff;
+            box-shadow: 
+                0 0 30px rgba(0, 200, 255, 0.8),
+                0 0 60px rgba(0, 200, 255, 0.4),
+                inset 0 0 30px rgba(0, 200, 255, 0.1);
+            background: linear-gradient(135deg, rgba(0, 200, 255, 0.3), rgba(128, 0, 255, 0.3));
+        }
+
+        .box:nth-child(3n):hover {
+            border-color: #8000ff;
+            box-shadow: 
+                0 0 30px rgba(128, 0, 255, 0.8),
+                0 0 60px rgba(128, 0, 255, 0.4),
+                inset 0 0 30px rgba(128, 0, 255, 0.1);
+            background: linear-gradient(135deg, rgba(128, 0, 255, 0.3), rgba(255, 0, 128, 0.3));
+        }
+
+        /* Animações de entrada escalonadas */
+        .box {
+            animation: slideIn 0.8s ease-out;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .box:nth-child(1) { animation-delay: 0.1s; }
+        .box:nth-child(2) { animation-delay: 0.2s; }
+        .box:nth-child(3) { animation-delay: 0.3s; }
+        .box:nth-child(4) { animation-delay: 0.4s; }
+        .box:nth-child(5) { animation-delay: 0.5s; }
+        .box:nth-child(6) { animation-delay: 0.6s; }
+        .box:nth-child(7) { animation-delay: 0.7s; }
+        .box:nth-child(8) { animation-delay: 0.8s; }
+        .box:nth-child(9) { animation-delay: 0.9s; }
+        .box:nth-child(10) { animation-delay: 1.0s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotateX(20deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        /* Efeito de partículas flutuantes */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff0080, #8000ff);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .particle:nth-child(odd) {
+            background: linear-gradient(45deg, #00c8ff, #8000ff);
+            animation-duration: 8s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(0px) translateX(100px) rotate(180deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                font-size: 32px;
+                margin: 40px 0 30px 0;
+                letter-spacing: 2px;
+            }
+            
+            .container {
+                grid-template-columns: 1fr;
+                padding: 20px 15px;
+                gap: 20px;
+            }
+            
+            .box {
+                font-size: 16px;
+                padding: 25px 15px;
+                min-height: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                font-size: 24px;
+                letter-spacing: 1px;
+            }
+            
+            .box {
+                font-size: 14px;
+                padding: 20px 15px;
+                min-height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>    
+    <div class="neon-grid"></div>
+    
+    <div class="stars">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+
+    <!-- Partículas flutuantes -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 1.5s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 3.5s;"></div>
+
+    <header>
+        Bem-vindo à Aba Principal
+    </header>
+
+    <main>
+        <div class="container">
+            <a href="TesteRetro.html" class="box">Técnicas</a>
+            <a href="Documentos.html" class="box">Documentos</a>
+            <a href="mapaMental.html" class="box">Mapa Mental</a>
+            <a href="atendimentos.html" class="box">Atendimentos Dinâmicos</a>
+            <a href="duvidas.html" class="box">Dúvidas</a>
+            <a href="testeope.html" class="box">Operadores</a>
+            <a href="comissao.html" class="box">Comissão</a>
+            <a href="script.html" class="box">Script</a>
+            <a href="sitesImportantes.html" class="box">Sites Importantes</a>
+            <a href="links.html" class="box">Links</a>
+        </div>
+    </main>
+
+    <script>
+        // Efeito de movimento do mouse nos cards
+        document.querySelectorAll('.box').forEach(box => {
+            box.addEventListener('mousemove', (e) => {
+                const rect = box.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                box.style.transform = `translateY(-10px) scale(1.05) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            box.addEventListener('mouseleave', () => {
+                box.style.transform = 'translateY(0) scale(1) rotateX(0) rotateY(0)';
+            });
+        });
+
+        // Criar mais partículas dinamicamente
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 6 + 's';
+            particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 12000);
+        }
+
+        // Criar partículas periodicamente
+        setInterval(createParticle, 2000);
+
+        // Efeito de ondas no clique
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            ripple.style.width = '10px';
+            ripple.style.height = '10px';
+            ripple.style.background = 'radial-gradient(circle, rgba(255, 0, 128, 0.6), transparent)';
+            ripple.style.borderRadius = '50%';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.zIndex = '1000';
+            ripple.style.animation = 'ripple 1s ease-out';
+            
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 1000);
+        });
+
+        // Keyframes para o efeito ripple
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    width: 200px;
+                    height: 200px;
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html> 

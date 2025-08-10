@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dúvidas - Central de Atendimento</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Orbitron', monospace;
+      background: linear-gradient(45deg, #0a0015, #1a0033, #2d1b69, #833ab4);
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .neural-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 25% 25%, rgba(255, 0, 128, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(0, 255, 200, 0.1) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, rgba(128, 0, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(255, 0, 150, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 200, 255, 0.03) 1px, transparent 1px);
+      background-size: 120px 120px, 80px 80px, 60px 60px, 25px 25px, 25px 25px;
+      z-index: -1;
+      animation: neuralPulse 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes neuralPulse {
+      0% { opacity: 0.3; transform: translateY(0px); }
+      100% { opacity: 0.1; transform: translateY(-20px); }
+    }
+
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: linear-gradient(45deg, #ff0080, #8000ff);
+      border: 2px solid #ff0080;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 
+        0 0 20px rgba(255, 0, 128, 0.5),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+    }
+
+    .back-button:hover {
+      background: linear-gradient(45deg, #ff0080, #ff4da6);
+      box-shadow: 
+        0 0 30px #ff0080,
+        0 0 60px rgba(255, 0, 128, 0.3),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 56px;
+      font-weight: 900;
+      color: #fff;
+      margin: 80px 0 20px 0;
+      text-shadow: 
+        0 0 10px #ff0080,
+        0 0 20px #ff0080,
+        0 0 40px #ff0080,
+        0 0 80px #ff0080;
+      animation: questionFlicker 2.5s ease-in-out infinite alternate;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      position: relative;
+    }
+
+    .page-title::after {
+      content: 'CENTRAL DE ATENDIMENTO';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      font-weight: 400;
+      color: #ff0080;
+      letter-spacing: 8px;
+      opacity: 0.7;
+    }
+
+    @keyframes questionFlicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        text-shadow: 
+          0 0 10px #ff0080,
+          0 0 20px #ff0080,
+          0 0 40px #ff0080,
+          0 0 80px #ff0080;
+      }
+      20%, 24%, 55% {
+        text-shadow: 
+          0 0 5px #ff0080,
+          0 0 10px #ff0080;
+      }
+    }
+
+    .main-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 30px;
+      padding: 60px 20px;
+      max-width: 1600px;
+      margin: auto;
+    }
+
+    .faq-category {
+      background: linear-gradient(135deg, rgba(255, 0, 128, 0.1), rgba(128, 0, 255, 0.1));
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(255, 0, 128, 0.3);
+      border-radius: 20px;
+      padding: 25px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      animation: slideIn 0.8s ease-out;
+    }
+
+    .faq-category::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, #ff0080, #00c8ff, #8000ff, #ff0080);
+      background-size: 400% 400%;
+      border-radius: 20px;
+      z-index: -1;
+      animation: borderPulse 6s ease infinite;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .faq-category:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes borderPulse {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .faq-category:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 
+        0 20px 40px rgba(255, 0, 128, 0.3),
+        0 0 60px rgba(255, 0, 128, 0.2);
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 0, 128, 0.3);
+    }
+
+    .category-icon {
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(45deg, #ff0080, #8000ff);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 0 25px rgba(255, 0, 128, 0.6);
+      animation: iconGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes iconGlow {
+      0% { box-shadow: 0 0 25px rgba(255, 0, 128, 0.6); }
+      100% { box-shadow: 0 0 35px rgba(255, 0, 128, 0.9), 0 0 55px rgba(255, 0, 128, 0.4); }
+    }
+
+    .category-title {
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ff0080;
+      text-shadow: 0 0 10px rgba(255, 0, 128, 0.8);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .faq-item {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 0, 128, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .faq-question {
+      padding: 18px 25px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 16px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .faq-question::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #ff0080, #8000ff);
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-question:hover::before {
+      transform: scaleY(1);
+    }
+
+    .faq-question:hover {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 0, 128, 0.1));
+      color: #ff0080;
+      text-shadow: 0 0 10px rgba(255, 0, 128, 0.5);
+    }
+
+    .faq-toggle {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ff0080;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-toggle {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.2), rgba(255, 0, 128, 0.05));
+    }
+
+    .faq-answer-content {
+      padding: 20px 25px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.85);
+      border-top: 1px solid rgba(255, 0, 128, 0.2);
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+    }
+
+    .subcategory-tag {
+      display: inline-block;
+      background: linear-gradient(45deg, #8000ff, #ff0080);
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      opacity: 0.8;
+    }
+
+    .floating-questions {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .floating-q {
+      position: absolute;
+      font-size: 24px;
+      color: rgba(255, 0, 128, 0.1);
+      animation: floatQuestion 20s linear infinite;
+      font-weight: 700;
+    }
+
+    .floating-q:nth-child(1) { left: 5%; animation-delay: 0s; }
+    .floating-q:nth-child(2) { left: 25%; animation-delay: 7s; }
+    .floating-q:nth-child(3) { left: 45%; animation-delay: 14s; }
+    .floating-q:nth-child(4) { left: 65%; animation-delay: 3s; }
+    .floating-q:nth-child(5) { left: 85%; animation-delay: 10s; }
+
+    @keyframes floatQuestion {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.3;
+      }
+      90% {
+        opacity: 0.1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Animações de entrada */
+    .faq-category:nth-child(1) { animation-delay: 0.1s; opacity: 0; animation-fill-mode: forwards; }
+    .faq-category:nth-child(2) { animation-delay: 0.3s; opacity: 0; animation-fill-mode: forwards; }
+    .faq-category:nth-child(3) { animation-delay: 0.5s; opacity: 0; animation-fill-mode: forwards; }
+    .faq-category:nth-child(4) { animation-delay: 0.7s; opacity: 0; animation-fill-mode: forwards; }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(50px) rotateX(15deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 36px;
+        margin: 60px 0 15px 0;
+      }
+      
+      .main-container {
+        grid-template-columns: 1fr;
+        padding: 40px 15px;
+        gap: 20px;
+      }
+      
+      .back-button {
+        top: 15px;
+        left: 15px;
+        padding: 10px 16px;
+        font-size: 12px;
+      }
+
+      .faq-category {
+        padding: 20px;
+      }
+
+      .category-title {
+        font-size: 20px;
+      }
+
+      .faq-question {
+        font-size: 14px;
+        padding: 15px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-container {
+        grid-template-columns: 1fr;
+        min-width: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="neural-bg"></div>
+  
+  <div class="floating-questions">
+    <div class="floating-q">?</div>
+    <div class="floating-q">?</div>
+    <div class="floating-q">?</div>
+    <div class="floating-q">?</div>
+    <div class="floating-q">?</div>
+  </div>
+  
+  <button class="back-button" onclick="goBack()">
+    ← Voltar
+  </button>
+
+  <main>
+    <h2 class="page-title">Dúvidas</h2>
+    <div class="main-container">
+      
+      <!-- Categoria: Atendimentos -->
+      <div class="faq-category">
+        <div class="category-header">
+          <div class="category-icon">📞</div>
+          <div class="category-title">Atendimentos</div>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span><span class="subcategory-tag">Horários</span><br>Qual o horário de funcionamento do atendimento?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Nosso atendimento funciona de segunda a sexta-feira das 8h às 18h, e aos sábados das 8h às 12h. Durante feriados, seguimos horário especial conforme comunicado prévio.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span><span class="subcategory-tag">Canais</span><br>Quais são os canais de atendimento disponíveis?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Oferecemos atendimento via telefone, WhatsApp, chat online no site, e-mail e presencialmente em nossas unidades. Cada canal tem especialistas capacitados para atender suas necessidades.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span><span class="subcategory-tag">Protocolos</span><br>Como funciona o sistema de protocolo de atendimento?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Cada solicitação recebe um número de protocolo único para acompanhamento. Você pode consultar o status da sua solicitação a qualquer momento através do nosso portal ou pelos canais de atendimento.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categoria: Regras -->
+      <div class="faq-category">
+        <div class="category-header">
+          <div class="category-icon">📋</div>
+          <div class="category-title">Regras</div>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span><span class="subcategory-tag">Disciplinares</span><br>Quais são as principais regras disciplinares?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Mantemos um ambiente respeitoso e profissional. Principais regras incluem: pontualidade, uso adequado dos recursos, respeito mútuo, cumprimento de prazos e seguimento dos protocolos estabelecidos.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span><span class="subcategory-tag">Acadêmicas</span><br>Como funcionam as regras de frequência e avaliação?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                É obrigatória frequência mínima de 75% nas aulas. As avaliações seguem cronograma específico, com direito a segunda chamada mediante justificativa. Consulte o regulamento acadêmico para detalhes completos.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span><span class="subcategory-tag">Financeiras</span><br>Quais são as regras para pagamento de mensalidades?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Mensalidades vencem todo dia 10. Após 30 dias de atraso, há suspensão de acesso. Oferecemos renegociação e parcelamento em casos específicos. Consulte nossa central financeira para mais informações.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categoria: Informações da Instituição -->
+      <div class="faq-category">
+        <div class="category-header">
+          <div class="category-icon">🏫</div>
+          <div class="category-title">Informações da Instituição</div>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span><span class="subcategory-tag">História</span><br>Quando a instituição foi fundada?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Nossa instituição foi fundada em 1998, com mais de 25 anos de experiência em educação. Começamos com um curso e hoje oferecemos mais de 50 modalidades diferentes, sempre priorizando a qualidade e inovação.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span><span class="subcategory-tag">Credenciamento</span><br>A instituição é reconhecida pelo MEC?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Sim, somos devidamente credenciados pelo MEC e possuímos todas as autorizações necessárias. Nossos cursos são reconhecidos e os diplomas têm validade nacional. Consulte nossos registros no e-MEC.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span><span class="subcategory-tag">Infraestrutura</span><br>Quais recursos e instalações estão disponíveis?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Contamos com salas climatizadas, laboratórios equipados, biblioteca atualizada, plataforma de ensino digital, Wi-Fi gratuito, estacionamento e áreas de convivência. Tudo pensado para sua melhor experiência educacional.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categoria: Prazos -->
+      <div class="faq-category">
+        <div class="category-header">
+          <div class="category-icon">⏰</div>
+          <div class="category-title">Prazos</div>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span><span class="subcategory-tag">Matrículas</span><br>Qual o prazo para realizar matrícula?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Matrículas para novos alunos: até 15 dias antes do início das aulas. Rematrículas: preferencialmente até o último dia letivo do período anterior. Consulte o calendário acadêmico para datas específicas.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span><span class="subcategory-tag">Documentos</span><br>Qual o prazo para entrega de documentação?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Documentação completa deve ser entregue em até 30 dias após a matrícula. Documentos pendentes podem resultar em bloqueio acadêmico. Acompanhe os prazos através do portal do aluno.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span><span class="subcategory-tag">Solicitações</span><br>Qual o prazo para emissão de certificados e declarações?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Declarações simples: até 3 dias úteis. Históricos e certificados: até 15 dias úteis. Diplomas: até 30 dias úteis após cumprimento de todos os requisitos. Solicitações urgentes têm taxa adicional.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function goBack() {
+      window.location.href = 'asdawdas.html';
+    }
+
+    // Funcionalidade de expandir/recolher FAQs
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const faqItem = question.parentElement;
+        const isActive = faqItem.classList.contains('active');
+        
+        // Fechar todos os outros FAQs da mesma categoria
+        const category = faqItem.closest('.faq-category');
+        category.querySelectorAll('.faq-item.active').forEach(item => {
+          if (item !== faqItem) {
+            item.classList.remove('active');
+          }
+        });
+        
+        // Toggle do FAQ atual
+        faqItem.classList.toggle('active');
+        
+        // Efeito sonoro visual
+        if (!isActive) {
+          question.style.transform = 'scale(0.98)';
+          setTimeout(() => {
+            question.style.transform = 'scale(1)';
+          }, 150);
+        }
+      });
+    });
+
+    // Efeito de hover 3D nos cards
+    document.querySelectorAll('.faq-category').forEach(category => {
+      category.addEventListener('mousemove', (e) => {
+        const rect = category.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = (y - centerY) / 25;
+        const rotateY = (centerX - x) / 25;
+        
+        category.style.transform = `translateY(-10px) scale(1.02) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+      
+      category.addEventListener('mouseleave', () => {
+        category.style.transform = 'translateY(0) scale(1) rotateX(0) rotateY(0)';
+      });
+    });
+
+    // Animação de digitação no título
+    const title = document.querySelector('.page-title');
+    const originalText = title.textContent;
+    title.textContent = '';
+    
+    let i = 0;
+    const typeWriter = () => {
+      if (i < originalText.length) {
+        title.textContent += originalText.charAt(i);
+        i++;
+        setTimeout(typeWriter, 80);
+      }
+    };
+    
+    setTimeout(typeWriter, 500);
+
+    // Efeito de ripple nos cliques
+    document.addEventListener('click', (e) => {
+      const ripple = document.createElement('div');
+      ripple.style.position = 'fixed';
+      ripple.style.left = e.clientX + 'px';
+      ripple.style.top = e.clientY + 'px';
+      ripple.style.width = '8px';
+      ripple.style.height = '8px';
+      ripple.style.background = 'radial-gradient(circle, rgba(255, 0, 128, 0.6), transparent)';
+      ripple.style.borderRadius = '50%';
+      ripple.style.transform = 'translate(-50%, -50%)';
+      ripple.style.pointerEvents = 'none';
+      ripple.style.zIndex = '1000';
+      ripple.style.animation = 'rippleExpand 0.8s ease-out';
+      
+      document.body.appendChild(ripple);
+      
+      setTimeout(() => {
+        ripple.remove();
+      }, 800);
+    });
+
+    // Adicionar keyframes para ripple
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes rippleExpand {
+        to {
+          width: 150px;
+          height: 150px;
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Contador de FAQs
+    const totalFaqs = document.querySelectorAll('.faq-item').length;
+    console.log(`❓ Central de Dúvidas carregada: ${totalFaqs} perguntas frequentes disponíveis`);
+
+    // Efeito de glitch ocasional no título
+    setInterval(() => {
+      if (Math.random() < 0.05) {
+        const title = document.querySelector('.page-title');
+        title.style.textShadow = '2px 0 #ff0080, -2px 0 #00c8ff';
+        setTimeout(() => {
+          title.style.textShadow = '0 0 10px #ff0080, 0 0 20px #ff0080, 0 0 40px #ff0080, 0 0 80px #ff0080';
+        }, 100);
+      }
+    }, 8000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Comissão</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(45deg, #0a0015, #1a0033, #2d1b69, #833ab4);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .neon-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 150, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 150, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.1; }
+        }
+
+        header {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 900;
+            color: #fff;
+            margin: 40px 0 30px 0;
+            text-shadow: 
+                0 0 10px #ff0080,
+                0 0 20px #ff0080,
+                0 0 40px #ff0080;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #ff0080, #8000ff, #00c8ff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientText 3s ease infinite;
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .calc-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .calc-box {
+            background: linear-gradient(135deg, rgba(255, 0, 128, 0.15), rgba(128, 0, 255, 0.15));
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 0, 128, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.4s ease;
+        }
+
+        .calc-box:hover {
+            border-color: #ff0080;
+            box-shadow: 
+                0 0 30px rgba(255, 0, 128, 0.8),
+                0 0 60px rgba(255, 0, 128, 0.4);
+        }
+
+        .calc-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00c8ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #fff;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 0, 128, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Orbitron', monospace;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #ff0080;
+            box-shadow: 0 0 15px rgba(255, 0, 128, 0.5);
+        }
+
+        .calc-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff0080, #8000ff);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Orbitron', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .calc-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 0, 128, 0.5);
+        }
+
+        .result-box {
+            background: rgba(0, 200, 255, 0.1);
+            border: 2px solid rgba(0, 200, 255, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 14px;
+            color: #00c8ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .result-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .faixa-section {
+            margin-top: 40px;
+        }
+
+        .faixa-title {
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #8000ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .faixa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .faixa-card {
+            background: linear-gradient(135deg, rgba(128, 0, 255, 0.15), rgba(0, 200, 255, 0.15));
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(128, 0, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .faixa-card:hover {
+            transform: translateY(-5px);
+            border-color: #8000ff;
+            box-shadow: 0 0 25px rgba(128, 0, 255, 0.6);
+        }
+
+        .faixa-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #8000ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .faixa-range {
+            font-size: 14px;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .table-section {
+            margin-top: 40px;
+        }
+
+        .table-container {
+            background: linear-gradient(135deg, rgba(255, 0, 128, 0.1), rgba(128, 0, 255, 0.1));
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 0, 128, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .commission-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .commission-table th {
+            background: linear-gradient(45deg, #ff0080, #8000ff);
+            color: #fff;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .commission-table td {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            padding: 10px 8px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .commission-table tr:hover td {
+            background: rgba(255, 0, 128, 0.1);
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 12px 20px;
+            background: linear-gradient(45deg, #00c8ff, #8000ff);
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 200, 255, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .calc-section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            header {
+                font-size: 24px;
+                margin: 20px 0;
+            }
+            
+            .faixa-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="neon-grid"></div>
+    <a href="asdawdas.html" class="back-btn">← Voltar</a>
+
+    <header>Sistema de Comissão</header>
+
+    <div class="container">
+        <!-- Calculadoras -->
+        <div class="calc-section">
+            <!-- Matrículas -->
+            <div class="calc-box">
+                <div class="calc-title">Matrículas</div>
+                
+                <div class="input-group">
+                    <label class="input-label">Ativo + Connecta:</label>
+                    <input type="number" class="input-field" id="mat-ativo" placeholder="Quantidade">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Nuvideo + Connecta:</label>
+                    <input type="number" class="input-field" id="mat-nuvideo" placeholder="Quantidade">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Zenvia & Omni & Connecta:</label>
+                    <input type="number" class="input-field" id="mat-zenvia" placeholder="Quantidade">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">0800 + Connecta:</label>
+                    <input type="number" class="input-field" id="mat-0800" placeholder="Quantidade">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Tem ABS?</label>
+                    <select class="input-field" id="mat-abs">
+                        <option value="false">Não</option>
+                        <option value="true">Sim</option>
+                    </select>
+                </div>
+                
+                <button class="calc-btn" onclick="calcularMatriculas()">Calcular Matrículas</button>
+                
+                <div class="result-box">
+                    <div class="result-title">Total Matrículas</div>
+                    <div class="result-value" id="mat-result">R$ 0,00</div>
+                </div>
+            </div>
+
+            <!-- Inscrições -->
+            <div class="calc-box">
+                <div class="calc-title">Inscrições</div>
+                
+                <div class="input-group">
+                    <label class="input-label">Ativo + Connecta:</label>
+                    <input type="number" class="input-field" id="ins-ativo" placeholder="Quantidade">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Nuvideo + Connecta:</label>
+                    <input type="number" class="input-field" id="ins-nuvideo" placeholder="Quantidade">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Zenvia & Omni & Connecta:</label>
+                    <input type="number" class="input-field" id="ins-zenvia" placeholder="Quantidade">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Tem ABS?</label>
+                    <select class="input-field" id="ins-abs">
+                        <option value="false">Não</option>
+                        <option value="true">Sim</option>
+                    </select>
+                </div>
+                
+                <button class="calc-btn" onclick="calcularInscricoes()">Calcular Inscrições</button>
+                
+                <div class="result-box">
+                    <div class="result-title">Total Inscrições</div>
+                    <div class="result-value" id="ins-result">R$ 0,00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resultado Total -->
+        <div class="calc-box" style="text-align: center; margin-bottom: 40px;">
+            <div class="calc-title">Total Geral</div>
+            <div class="result-box" style="background: linear-gradient(45deg, rgba(255, 0, 128, 0.2), rgba(128, 0, 255, 0.2));">
+                <div class="result-title">Comissão Total</div>
+                <div class="result-value" id="total-result" style="font-size: 32px; color: #00ff88;">R$ 0,00</div>
+            </div>
+        </div>
+
+        <!-- Sistema de Faixas -->
+        <div class="faixa-section">
+            <div class="faixa-title">Sistema de Faixas</div>
+            <div class="faixa-grid">
+                <div class="faixa-card">
+                    <div class="faixa-name">Bronze</div>
+                    <div class="faixa-range">0 vendas</div>
+                </div>
+                <div class="faixa-card">
+                    <div class="faixa-name">Prata</div>
+                    <div class="faixa-range">1 a 6 vendas</div>
+                </div>
+                <div class="faixa-card">
+                    <div class="faixa-name">Ouro</div>
+                    <div class="faixa-range">7 a 12 vendas</div>
+                </div>
+                <div class="faixa-card">
+                    <div class="faixa-name">Diamante</div>
+                    <div class="faixa-range">13 a 18 vendas</div>
+                </div>
+                <div class="faixa-card">
+                    <div class="faixa-name">Platina</div>
+                    <div class="faixa-range">19+ vendas</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabelas de Referência -->
+        <div class="table-section">
+            <div class="faixa-title">Tabelas de Comissão</div>
+            
+            <div class="table-container">
+                <h3 style="color: #00c8ff; margin-bottom: 15px; text-align: center;">Matrículas - SEM ABS</h3>
+                <table class="commission-table">
+                    <thead>
+                        <tr>
+                            <th>Faixa</th>
+                            <th>De</th>
+                            <th>Até</th>
+                            <th>Bônus</th>
+                            <th>Ativo + Connecta</th>
+                            <th>Nuvideo + Connecta</th>
+                            <th>Zenvia & Omni & Connecta</th>
+                            <th>0800 + Connecta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bronze</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>R$ -</td>
+                            <td>R$ 15,00</td>
+                            <td>R$ 15,00</td>
+                            <td>R$ 15,00</td>
+                            <td>R$ 35,00</td>
+                        </tr>
+                        <tr>
+                            <td>Prata</td>
+                            <td>1</td>
+                            <td>6</td>
+                            <td>R$ 90,00</td>
+                            <td>R$ 25,00</td>
+                            <td>R$ 30,00</td>
+                            <td>R$ 15,00</td>
+                            <td>R$ 50,00</td>
+                        </tr>
+                        <tr>
+                            <td>Ouro</td>
+                            <td>7</td>
+                            <td>12</td>
+                            <td>R$ 120,00</td>
+                            <td>R$ 28,00</td>
+                            <td>R$ 35,00</td>
+                            <td>R$ 18,00</td>
+                            <td>R$ 55,00</td>
+                        </tr>
+                        <tr>
+                            <td>Diamante</td>
+                            <td>13</td>
+                            <td>18</td>
+                            <td>R$ 150,00</td>
+                            <td>R$ 32,00</td>
+                            <td>R$ 40,00</td>
+                            <td>R$ 22,00</td>
+                            <td>R$ 60,00</td>
+                        </tr>
+                        <tr>
+                            <td>Platina</td>
+                            <td>19</td>
+                            <td>50</td>
+                            <td>R$ 200,00</td>
+                            <td>R$ 35,00</td>
+                            <td>R$ 45,00</td>
+                            <td>R$ 25,00</td>
+                            <td>R$ 65,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-container" style="margin-top: 30px;">
+                <h3 style="color: #00c8ff; margin-bottom: 15px; text-align: center;">Matrículas - COM ABS</h3>
+                <table class="commission-table">
+                    <thead>
+                        <tr>
+                            <th>Faixa</th>
+                            <th>De</th>
+                            <th>Até</th>
+                            <th>Bônus</th>
+                            <th>Ativo + Connecta</th>
+                            <th>Nuvideo + Connecta</th>
+                            <th>Zenvia & Omni & Connecta</th>
+                            <th>0800 + Connecta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bronze</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>R$ -</td>
+                            <td>R$ -</td>
+                            <td>R$ -</td>
+                            <td>R$ -</td>
+                            <td>R$ 25,00</td>
+                        </tr>
+                        <tr>
+                            <td>Prata</td>
+                            <td>1</td>
+                            <td>6</td>
+                            <td>R$ 90,00</td>
+                            <td>R$ 12,50</td>
+                            <td>R$ 15,00</td>
+                            <td>R$ 7,50</td>
+                            <td>R$ 25,00</td>
+                        </tr>
+                        <tr>
+                            <td>Ouro</td>
+                            <td>7</td>
+                            <td>12</td>
+                            <td>R$ 120,00</td>
+                            <td>R$ 14,00</td>
+                            <td>R$ 17,50</td>
+                            <td>R$ 9,00</td>
+                            <td>R$ 27,50</td>
+                        </tr>
+                        <tr>
+                            <td>Diamante</td>
+                            <td>13</td>
+                            <td>18</td>
+                            <td>R$ 150,00</td>
+                            <td>R$ 16,00</td>
+                            <td>R$ 20,00</td>
+                            <td>R$ 11,00</td>
+                            <td>R$ 30,00</td>
+                        </tr>
+                        <tr>
+                            <td>Platina</td>
+                            <td>19</td>
+                            <td>50</td>
+                            <td>R$ 200,00</td>
+                            <td>R$ 17,50</td>
+                            <td>R$ 22,50</td>
+                            <td>R$ 12,50</td>
+                            <td>R$ 32,50</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados das tabelas de comissão
+        const tabelasComissao = {
+            matriculas: {
+                semAbs: {
+                    bronze: { ativo: 15, nuvideo: 15, zenvia: 15, oitoZero: 35, bonus: 0 },
+                    prata: { ativo: 25, nuvideo: 30, zenvia: 15, oitoZero: 50, bonus: 90 },
+                    ouro: { ativo: 28, nuvideo: 35, zenvia: 18, oitoZero: 55, bonus: 120 },
+                    diamante: { ativo: 32, nuvideo: 40, zenvia: 22, oitoZero: 60, bonus: 150 },
+                    platina: { ativo: 35, nuvideo: 45, zenvia: 25, oitoZero: 65, bonus: 200 }
+                },
+                comAbs: {
+                    bronze: { ativo: 0, nuvideo: 0, zenvia: 0, oitoZero: 25, bonus: 0 },
+                    prata: { ativo: 12.5, nuvideo: 15, zenvia: 7.5, oitoZero: 25, bonus: 90 },
+                    ouro: { ativo: 14, nuvideo: 17.5, zenvia: 9, oitoZero: 27.5, bonus: 120 },
+                    diamante: { ativo: 16, nuvideo: 20, zenvia: 11, oitoZero: 30, bonus: 150 },
+                    platina: { ativo: 17.5, nuvideo: 22.5, zenvia: 12.5, oitoZero: 32.5, bonus: 200 }
+                }
+            },
+            inscricoes: {
+                semAbs: {
+                    bronze: { ativo: 5, nuvideo: 7, zenvia: 3, bonus: 0 },
+                    prata: { ativo: 5, nuvideo: 7, zenvia: 3, bonus: 90 },
+                    ouro: { ativo: 7, nuvideo: 9, zenvia: 5, bonus: 120 },
+                    diamante: { ativo: 9, nuvideo: 12, zenvia: 7, bonus: 150 },
+                    platina: { ativo: 12, nuvideo: 15, zenvia: 9, bonus: 200 }
+                },
+                comAbs: {
+                    bronze: { ativo: 0, nuvideo: 0, zenvia: 0, bonus: 0 },
+                    prata: { ativo: 2.5, nuvideo: 3.5, zenvia: 1.5, bonus: 90 },
+                    ouro: { ativo: 3.5, nuvideo: 4.5, zenvia: 2.5, bonus: 120 },
+                    diamante: { ativo: 4.5, nuvideo: 6, zenvia: 3.5, bonus: 150 },
+                    platina: { ativo: 6, nuvideo: 7.5, zenvia: 4.5, bonus: 200 }
+                }
+            }
+        };
+
+        let bonusMatriculas = 0;
+        let bonusInscricoes = 0;
+
+        function determinarFaixa(totalVendas) {
+            if (totalVendas === 0) return 'bronze';
+            if (totalVendas >= 1 && totalVendas <= 6) return 'prata';
+            if (totalVendas >= 7 && totalVendas <= 12) return 'ouro';
+            if (totalVendas >= 13 && totalVendas <= 18) return 'diamante';
+            if (totalVendas >= 19) return 'platina';
+            return 'bronze';
+        }
+
+        function calcularMatriculas() {
+            const ativo = parseInt(document.getElementById('mat-ativo').value) || 0;
+            const nuvideo = parseInt(document.getElementById('mat-nuvideo').value) || 0;
+            const zenvia = parseInt(document.getElementById('mat-zenvia').value) || 0;
+            const oitoZero = parseInt(document.getElementById('mat-0800').value) || 0;
+            const temAbs = document.getElementById('mat-abs').value === 'true';
+
+            const totalVendas = ativo + nuvideo + zenvia + oitoZero;
+            const faixa = determinarFaixa(totalVendas);
+            
+            const tabela = temAbs ? tabelasComissao.matriculas.comAbs[faixa] : tabelasComissao.matriculas.semAbs[faixa];
+            
+            const totalSemBonus = (ativo * tabela.ativo) + 
+                                 (nuvideo * tabela.nuvideo) + 
+                                 (zenvia * tabela.zenvia) + 
+                                 (oitoZero * tabela.oitoZero);
+
+            bonusMatriculas = tabela.bonus;
+            
+            document.getElementById('mat-result').textContent = `R$ ${totalSemBonus.toFixed(2).replace('.', ',')}`;
+            calcularTotal();
+        }
+
+        function calcularInscricoes() {
+            const ativo = parseInt(document.getElementById('ins-ativo').value) || 0;
+            const nuvideo = parseInt(document.getElementById('ins-nuvideo').value) || 0;
+            const zenvia = parseInt(document.getElementById('ins-zenvia').value) || 0;
+            const temAbs = document.getElementById('ins-abs').value === 'true';
+
+            const totalVendas = ativo + nuvideo + zenvia;
+            const faixa = determinarFaixa(totalVendas);
+            
+            const tabela = temAbs ? tabelasComissao.inscricoes.comAbs[faixa] : tabelasComissao.inscricoes.semAbs[faixa];
+            
+            const totalSemBonus = (ativo * tabela.ativo) + 
+                                 (nuvideo * tabela.nuvideo) + 
+                                 (zenvia * tabela.zenvia);
+
+            bonusInscricoes = tabela.bonus;
+
+            document.getElementById('ins-result').textContent = `R$ ${totalSemBonus.toFixed(2).replace('.', ',')}`;
+            calcularTotal();
+        }
+
+        function calcularTotal() {
+            const matResult = document.getElementById('mat-result').textContent;
+            const insResult = document.getElementById('ins-result').textContent;
+            
+            const matValue = parseFloat(matResult.replace('R$ ', '').replace(',', '.')) || 0;
+            const insValue = parseFloat(insResult.replace('R$ ', '').replace(',', '.')) || 0;
+            
+            // Considera apenas o maior bônus entre matrículas e inscrições
+            const maiorBonus = Math.max(bonusMatriculas, bonusInscricoes);
+            
+            const total = matValue + insValue + maiorBonus;
+            document.getElementById('total-result').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        // Calcular automaticamente quando os valores mudarem
+        document.querySelectorAll('.input-field').forEach(input => {
+            input.addEventListener('input', () => {
+                if (input.id.startsWith('mat-')) {
+                    calcularMatriculas();
+                } else if (input.id.startsWith('ins-')) {
+                    calcularInscricoes();
+                }
+            });
+            
+            input.addEventListener('change', () => {
+                if (input.id.startsWith('mat-')) {
+                    calcularMatriculas();
+                } else if (input.id.startsWith('ins-')) {
+                    calcularInscricoes();
+                }
+            });
+        });
+
+        // Inicializar cálculos
+        calcularMatriculas();
+        calcularInscricoes();
+    </script>
+</body>
+</html>
